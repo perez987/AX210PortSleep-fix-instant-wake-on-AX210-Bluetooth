@@ -78,5 +78,5 @@ Log: `~/Library/Logs/AX210PortSleep.log`
 
 ## License
 
-GPL-3.0, see [LICENSE](LICENSE). Based on BTPortSleep, by jzrodriguez98.
-uhubctl is a separate tool, under its own license: [LICENSE-uhubctl](LICENSE-uhubctl).
+- GPL-3.0, see [LICENSE](LICENSE). Based on `BTPortSleep`, by *jzrodriguez98*.
+- `uhubctl` is a separate tool, under its own license: [LICENSE-uhubctl](LICENSE-uhubctl).

@@ -1,19 +1,32 @@
 # Intel AX210 Bluetooth in the EFI (OpenCore)
 
 Configuration with which the Bluetooth of an Intel AX210 (USB `8087:0032`) works
-and connects an Apple keyboard on this computer: Z390, i9-9900K, MacPro7,1 SMBIOS,
-macOS Tahoe 26.7.5. December 2026.
+and connects an Apple keyboard on this computer:
+
+- Z390 motherboard
+- 9900K
+- OpenCore 1.0.8
+- MacPro7,1 SMBIOS
+- macOS Tahoe 26.7.5.
 
 This is a reference, not an EFI to copy as a whole: the USB map, the SMBIOS and
 the SSDTs are specific to each computer.
 
 ## Summary
 
-| Where | What |
-|---|---|
-| `Kernel > Add` | Lilu<br>IntelBluetoothFirmware<br>BlueToolFixup<br>IntelBTPatcher<br>USB map |
-| `NVRAM > Add` | `bluetoothInternalControllerInfo`<br>`bluetoothExternalDongleFailed` |
-| `boot-args` | None for Bluetooth |
+Where and What:
+
+`Kernel > Add`
+- Lilu
+- IntelBluetoothFirmware
+- BlueToolFixup
+- IntelBTPatcher
+- USB map.
+
+`NVRAM > Add`
+- `bluetoothInternalControllerInfo`
+- `bluetoothExternalDongleFailed`
+- `boot-args` → none for Bluetooth.
 
 ## Kexts
 
@@ -28,13 +41,13 @@ In this order in `config.plist`. Lilu always goes first.
 | `BlueToolFixup.kext` | 2.7.2 | Patches `bluetoothd` so that it accepts a non-Apple card. Required since macOS 12. Version 2.7.2 adds the macOS 26 patches. |
 | `IntelBTPatcher.kext` | 2.5.3 | Fixes communication between macOS and Intel cards. |
 
-Sources:
+**Sources**:
 
-- IntelBluetoothFirmware and IntelBTPatcher: <https://github.com/lshbluesky/IntelBluetoothFirmware/releases>
-- BlueToolFixup, included in BrcmPatchRAM: <https://github.com/acidanthera/BrcmPatchRAM/releases>
-- Lilu: <https://github.com/acidanthera/Lilu/releases>
+- [IntelBluetoothFirmware and IntelBTPatcher](https://github.com/lshbluesky/IntelBluetoothFirmware/releases)
+- [BlueToolFixup, included in BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM/releases)
+- [Lilu](https://github.com/acidanthera/Lilu/releases)
 
-Notes:
+**Notes**:
 
 - Always take `IntelBluetoothFirmware` and `IntelBTPatcher` from the same download.
 - From `BrcmPatchRAM`, only `BlueToolFixup` is needed. The others are for Broadcom.
@@ -69,10 +82,12 @@ In `NVRAM > Add > 7C436110-AB2A-4BBB-A880-FE41995C9F82`:
 | `bluetoothInternalControllerInfo` | Data | `00000000 00000000 00000000 0000` (14 bytes) |
 | `bluetoothExternalDongleFailed` | Data | `00` (1 byte) |
 
-    <key>bluetoothExternalDongleFailed</key>
-    <data>AA==</data>
-    <key>bluetoothInternalControllerInfo</key>
-    <data>AAAAAAAAAAAAAAAAAAA=</data>
+```xml
+<key>bluetoothExternalDongleFailed</key>
+<data>AA==</data>
+<key>bluetoothInternalControllerInfo</key>
+<data>AAAAAAAAAAAAAAAAAAA=</data>
+```
 
 BlueToolFixup has required both since version 2.7.0. They keep `bluetoothd` from
 relying on data about another controller stored in NVRAM.
@@ -83,11 +98,11 @@ cards.
 
 To check them on the running system:
 
-    nvram -p | grep -i bluetooth
+`nvram -p | grep -i bluetooth`
 
 ## boot-args
 
-**None are needed for Bluetooth.**
+None are needed for Bluetooth.
 
 ## Sleep
 
@@ -96,16 +111,18 @@ from waking the Mac** right after it goes to sleep, not even with Bluetooth off.
 AX210PortSleep takes care of that: see [README.md](README.md).
 
 The GPRW patch is not used: it fixes sleep, but prevents waking with the USB
-keyboard or mouse.
+keyboard or mouse (wakes only via power button).
 
 ## Check that everything is loaded
 
-    kmutil showloaded | grep -iE 'IntelB|BlueTool|Lilu'
-    system_profiler SPBluetoothDataType | head -12
+```bash
+kmutil showloaded | grep -iE 'IntelB|BlueTool|Lilu'
+system_profiler SPBluetoothDataType | head -12
+```
 
 All four kexts and `State: On` should be listed. It is normal for the chipset to
 appear as `THIRD_PARTY_DONGLE`: that is how it looks on this computer when it
-works. If it says `BCM_4350C2`, `bluetoothd` couldn't open the card.
+works.
 
 After changing kexts, **shut down completely** instead of restarting, so that the
 firmware is uploaded to the card from scratch.
