@@ -11,8 +11,7 @@ it turns the ports back on and then Bluetooth, if it was on before.
 until you shut the computer down and unplug it from power for several seconds. If
 Bluetooth can't be turned off, the program doesn't cut anything.
 
-Based on BTPortSleep, by *jzrodriguez98*:
-https://github.com/laguillo/IntelBTUnified/issues/5
+Based on [BTPortSleep](https://github.com/laguillo/IntelBTUnified/issues/5), by *jzrodriguez98*.
 
 ## Requirements
 
@@ -25,7 +24,7 @@ https://github.com/laguillo/IntelBTUnified/issues/5
 
 ## 1. Find the hub
 
-    sudo /opt/local/sbin/uhubctl -f
+`sudo /opt/local/sbin/uhubctl -f`
 
 Look for the hub that has `[8087:0032]` on one of its ports and note its number,
 for example `20-11`. It will be different on each computer. If it isn't listed,
@@ -39,12 +38,12 @@ least of all your keyboard or mouse.
 **Turn Bluetooth off first** in Control Center and wait 5 seconds.
 Replace `20-11` with your number:
 
-    sudo /opt/local/sbin/uhubctl -e -f -l 20-11 -a off
+`sudo /opt/local/sbin/uhubctl -e -f -l 20-11 -a off`
 
 Put the Mac to sleep, wait two minutes and wake it with the USB keyboard or mouse.
 Then:
 
-    sudo /opt/local/sbin/uhubctl -e -f -l 20-11 -a on
+`sudo /opt/local/sbin/uhubctl -e -f -l 20-11 -a on`
 
 Wait 5 seconds, turn Bluetooth on and check that your devices connect.
 
@@ -55,22 +54,21 @@ your computer.
 
 From this folder, with Bluetooth on and **without sudo**:
 
-    sh install.sh 20-11
+`sh install.sh 20-11`
 
 macOS will ask for Bluetooth permission for AX210PortSleep: click Allow. The
 installer then turns Bluetooth off and on once, and should report
 `self-test passed`. Keep a USB keyboard or mouse at hand.
 
-The installer creates `~/Applications/AX210PortSleep.app`. It runs in the background:
-don't open or move it yourself.
+**Note**: The installer creates `~/Applications/AX210PortSleep.app`. It runs in the background: don't open or move it yourself.
 
-If your Bluetooth device isn't `8087:0032`, add its ID: `sh install.sh 20-11 8087:0033`
+If your Bluetooth device isn't `8087:0032`, add its ID:<br>`sh install.sh 20-11 8087:0033`
 
 Log: `~/Library/Logs/AX210PortSleep.log`
 
 ## Uninstall
 
-    sh uninstall.sh
+`sh uninstall.sh`
 
 ## Limitations
 
@@ -81,5 +79,5 @@ Log: `~/Library/Logs/AX210PortSleep.log`
 
 ## License
 
-- GPL-3.0, see [LICENSE](LICENSE). Based on `BTPortSleep`, by *jzrodriguez98*.
-- `uhubctl` is a separate tool, under its own license: [LICENSE-uhubctl](LICENSE-uhubctl).
+- GPL-3.0, see [LICENSE](LICENSE). Based on `BTPortSleep`, by *jzrodriguez98*
+- `uhubctl` is a separate tool, under its own license: [LICENSE-uhubctl](LICENSE-uhubctl.txt)
