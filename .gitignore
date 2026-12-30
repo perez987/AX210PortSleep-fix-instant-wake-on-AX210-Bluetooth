@@ -1,8 +1,6 @@
 # macOS
 .DS_Store
 ._*
-.AppleDouble
-__MACOSX/
 
 # Build output (install.sh builds in ~/Applications)
 /ax210portsleep
@@ -22,8 +20,6 @@ config*.plist
 /EFI/
 
 # Editors
-.vscode/
-.idea/
 *.xcuserstate
 xcuserdata/
 *.swp
