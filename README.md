@@ -22,6 +22,8 @@ Based on [BTPortSleep](https://github.com/laguillo/IntelBTUnified/issues/5), by 
 - Bluetooth must already work
 - Kexts, NVRAM and boot-args: see [EFI-for-Bluetooth.md](EFI-for-Bluetooth.md).
 
+Note: Why install `uhubctl` using MacPorts instead of Homebrew? Homebrew has stopped providing support for Intel-based Macs; while it can still be used, installation requires compiling the source code from scratch, which is a slow process.
+
 ## 1. Find the hub
 
 `sudo /opt/local/sbin/uhubctl -f`
