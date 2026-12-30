@@ -8,6 +8,8 @@
 	<string>AX210PortSleep</string>
 	<key>CFBundleExecutable</key>
 	<string>ax210portsleep</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

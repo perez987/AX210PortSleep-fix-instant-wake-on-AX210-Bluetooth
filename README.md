@@ -61,6 +61,9 @@ macOS will ask for Bluetooth permission for AX210PortSleep: click Allow. The
 installer then turns Bluetooth off and on once, and should report
 `self-test passed`. Keep a USB keyboard or mouse at hand.
 
+The installer creates `~/Applications/AX210PortSleep.app`. It runs in the background:
+don't open or move it yourself.
+
 If your Bluetooth device isn't `8087:0032`, add its ID: `sh install.sh 20-11 8087:0033`
 
 Log: `~/Library/Logs/AX210PortSleep.log`

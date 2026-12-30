@@ -25,11 +25,15 @@ PLIST="$HOME/Library/LaunchAgents/local.ax210portsleep.plist"
 LOG="$HOME/Library/Logs/AX210PortSleep.log"
 JOB="gui/$(id -u)/local.ax210portsleep"
 launchctl bootout "$JOB" 2>/dev/null || true
-mkdir -p "$APP/Contents/MacOS" "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 cp "$DIR/Info.plist" "$APP/Contents/Info.plist"
+cp "$DIR/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 clang -Wall -O2 -fobjc-arc "$DIR/ax210portsleep.m" -framework Foundation -framework IOKit \
   -framework IOBluetooth -framework CoreBluetooth -o "$APP/Contents/MacOS/ax210portsleep"
 codesign -f -s - "$APP" 2>/dev/null
+# Register the finished app: if Finder saw it before it had an executable, it
+# would keep showing a "can't be opened" badge on the icon.
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" || true
 P=""
 [ -z "$PORTS" ] || P="<string>$PORTS</string>"
 cat > "$PLIST" <<PL
